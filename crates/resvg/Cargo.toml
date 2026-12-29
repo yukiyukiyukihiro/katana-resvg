@@ -1,12 +1,12 @@
 [package]
 name = "katana-resvg"
-version = "0.49.0-katana.3"
+version = "0.49.0-katana.4"
 keywords = ["svg", "render", "raster"]
 license.workspace = true
 edition = "2024"
 rust-version = "1.85.0"
 description = "Katana fork of the SVG rendering library."
-repository = "https://github.com/HiroyukiFuruno/katana-resvg"
+repository = "https://github.com/yukiyukiyukihiro/katana-resvg"
 documentation = "https://docs.rs/katana-resvg/"
 exclude = ["tests"]
 workspace = "../.."
@@ -28,13 +28,12 @@ pico-args = { version = "0.5", features = ["eq-separator"] }
 rgb = "0.8"
 svgtypes = "0.16.2"
 tiny-skia = "0.12.0"
-usvg = { package = "katana-usvg", path = "../usvg", version = "=0.49.0-katana.3", default-features = false }
-# 0.5.17 では JPEG を含む既存の描画テスト9件が不一致になる。
-zune-jpeg = { version = "=0.5.15", optional = true }
+usvg = { package = "katana-usvg", path = "../usvg", version = "=0.49.0-katana.4", default-features = false }
+zune-jpeg = { version = "0.5.19", optional = true }
 
 [dev-dependencies]
 once_cell = "1.21"
-png = "0.18.0"
+png = "0.18.1"
 
 [features]
 default = ["svgz", "text", "system-fonts", "memmap-fonts", "raster-images"]
