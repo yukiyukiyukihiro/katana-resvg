@@ -1,8 +1,8 @@
-name: Publish KatanA crates 0.49.0-katana.3
+name: Publish KatanA crates 0.49.0-katana.4
 
 on:
   push:
-    tags: [crates-v0.49.0-katana.3]
+    tags: [crates-v0.49.0-katana.4]
 
 permissions:
   contents: read
@@ -11,10 +11,10 @@ concurrency: publish-katana-crates
 
 jobs:
   publish:
-    if: github.repository == 'HiroyukiFuruno/katana-resvg'
+    if: github.repository == 'yukiyukiyukihiro/katana-resvg'
     runs-on: ubuntu-latest
     env:
-      VERSION: 0.49.0-katana.3
+      VERSION: 0.49.0-katana.4
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

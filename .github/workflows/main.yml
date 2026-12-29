@@ -61,6 +61,9 @@ jobs:
       working-directory: crates/usvg
       run: cargo check --no-default-features
 
+    - name: Check text with memory-mapped fonts only
+      run: cargo check --locked -p katana-usvg --no-default-features --features text,memmap-fonts
+
   msrv:
     if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-latest
@@ -91,6 +94,10 @@ jobs:
         env:
           RUSTFLAGS: -Ctarget-feature=+crt-static # make sure it's static
         run: cargo build --release --locked
+
+      - name: Test thumbnail provider interfaces
+        working-directory: tools/explorer-thumbnailer
+        run: cargo test --lib --locked
 
       # Unlike other binaries, viewsvg isn't built with crt-static
       - name: Build C API
