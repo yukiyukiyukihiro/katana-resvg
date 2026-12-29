@@ -8,6 +8,12 @@ This changelog also contains important changes in dependencies.
 
 ## [Unreleased]
 
+## [0.49.0-katana.4]
+
+- Match the independent libjpeg-turbo RGB decode of the progressive JPEG fixture with zune-jpeg 0.5.19.
+- Update shaping and font dependencies. Support the text and memory-mapped font configuration without system font loading.
+- Use the current COM class and registration APIs for the Windows Explorer extension.
+
 ## [0.49.0-katana.3]
 
 - Refresh the standalone Explorer thumbnailer lockfile and test its locked release build before tagging.

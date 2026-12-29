@@ -61,6 +61,9 @@ jobs:
       working-directory: crates/usvg
       run: cargo check --no-default-features
 
+    - name: Check text with memory-mapped fonts only
+      run: cargo check --locked -p katana-usvg --no-default-features --features text,memmap-fonts
+
   msrv:
     if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-latest
@@ -91,6 +94,10 @@ jobs:
         env:
           RUSTFLAGS: -Ctarget-feature=+crt-static # make sure it's static
         run: cargo build --release --locked
+
+      - name: Test thumbnail provider interfaces
+        working-directory: tools/explorer-thumbnailer
+        run: cargo test --lib --locked
 
       # Unlike other binaries, viewsvg isn't built with crt-static
       - name: Build C API
@@ -158,8 +165,11 @@ jobs:
   release-contract-macos-arm64:
     name: release contract (macos-arm64)
     if: github.event_name != 'pull_request' || !github.event.pull_request.draft
-    runs-on: macos-15
+    runs-on: macos-latest
     steps:
+      - name: Verify native Apple Silicon runner
+        run: test "$(uname -m)" = arm64
+
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
